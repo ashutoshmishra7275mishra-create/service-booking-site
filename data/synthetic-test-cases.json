@@ -1,0 +1,68 @@
+{
+  "_meta": {
+    "description": "Clearly labeled synthetic test inputs for Task 1 validation cases (T02 and T03). Does not alter practice-data.csv.",
+    "synthetic": true
+  },
+  "missing_or_empty_cases": [
+    {
+      "label": "Synthetic empty dataset",
+      "rows": []
+    },
+    {
+      "label": "Synthetic missing required fields (name and price empty)",
+      "rows": [
+        {
+          "service_id": "SERVICE-9001",
+          "name": "",
+          "duration_min": 30,
+          "price": "",
+          "available_slot": "11:00"
+        },
+        {
+          "service_id": "",
+          "name": "Synthetic Missing ID",
+          "duration_min": "",
+          "price": 150,
+          "available_slot": ""
+        }
+      ]
+    }
+  ],
+  "constraint_violation_cases": [
+    {
+      "service_id": "BAD-01",
+      "name": "Synthetic Invalid ID",
+      "duration_min": 30,
+      "price": 120,
+      "available_slot": "11:00"
+    },
+    {
+      "service_id": "SERVICE-9002",
+      "name": "Synthetic Duration Out of Range",
+      "duration_min": 0,
+      "price": 120,
+      "available_slot": "11:00"
+    },
+    {
+      "service_id": "SERVICE-9003",
+      "name": "Synthetic Negative Price",
+      "duration_min": 45,
+      "price": -50,
+      "available_slot": "09:00"
+    },
+    {
+      "service_id": "SERVICE-9004",
+      "name": "Synthetic Invalid Slot Format",
+      "duration_min": 45,
+      "price": 200,
+      "available_slot": "25:99"
+    },
+    {
+      "service_id": "SERVICE-0001",
+      "name": "Synthetic Duplicate ID",
+      "duration_min": 25,
+      "price": 199,
+      "available_slot": "15:30"
+    }
+  ]
+}

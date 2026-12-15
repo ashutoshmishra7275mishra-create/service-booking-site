@@ -1,0 +1,99 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Home | Slotwise</title>
+  <meta name="description" content="Responsive, accessible service booking catalog built from synthetic practice data.">
+  <link rel="stylesheet" href="css/style.css">
+  <script src="js/data.js" defer></script>
+  <script src="js/app.js" defer></script>
+</head>
+<body data-page="home">
+  <a class="skip" href="#main">Skip to main content</a>
+  <header class="site">
+    <div class="wrap">
+      <a class="brand" href="index.html">Slotwise</a>
+      <nav aria-label="Main">
+        <a href="index.html" aria-current="page">Home</a>
+        <a href="services.html">Services</a>
+        <a href="tests.html">Validation</a>
+      </nav>
+    </div>
+  </header>
+  <main id="main">
+    <section class="hero">
+      <div class="wrap">
+        <h1>Pick a start time, then choose the service.</h1>
+        <p class="lede">Simulated service booking catalog built from the 24-record synthetic practice dataset. Select an available slot to view matching services.</p>
+        <h2 class="sr">Start times</h2>
+        <div id="slots-root">
+          <noscript><p>JavaScript is required to render the supplied service data.</p></noscript>
+        </div>
+      </div>
+    </section>
+
+    <section class="wrap section" id="quick-root" aria-label="Featured shortest services"></section>
+
+    <section class="wrap section" aria-labelledby="schema-heading">
+      <div class="schema-box">
+        <h2 id="schema-heading">Supplied Input Fields &amp; Units</h2>
+        <p>All records come directly from <code>data/practice-data.csv</code> (24 synthetic records). Missing or invalid values are rejected during validation and never silently replaced.</p>
+        <div class="table-wrap" tabindex="0" role="region" aria-label="Data dictionary fields and units">
+          <table>
+            <thead>
+              <tr>
+                <th scope="col">Field</th>
+                <th scope="col">Example</th>
+                <th scope="col">Meaning / Unit</th>
+                <th scope="col">Validation Rule</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td><code>service_id</code></td>
+                <td><code>SERVICE-0001</code></td>
+                <td>Synthetic identifier (preserved as text)</td>
+                <td>Required, unique, matches <code>^SERVICE-\d{4}$</code></td>
+              </tr>
+              <tr>
+                <td><code>name</code></td>
+                <td>Sample A</td>
+                <td>Fictional service name</td>
+                <td>Required, non-empty text</td>
+              </tr>
+              <tr>
+                <td><code>duration_min</code></td>
+                <td>84</td>
+                <td>Duration in minutes (<code>min</code>)</td>
+                <td>Required, whole number 1&ndash;480</td>
+              </tr>
+              <tr>
+                <td><code>price</code></td>
+                <td>306</td>
+                <td>Fictional price (displayed with assumed <code>&#8377;</code> unit)</td>
+                <td>Required, number &gt; 0 (up to 2 decimals)</td>
+              </tr>
+              <tr>
+                <td><code>available_slot</code></td>
+                <td>11:00</td>
+                <td>24-hour start time slot (<code>HH:MM</code>)</td>
+                <td>Required, valid 24-hour time <code>00:00</code>&ndash;<code>23:59</code></td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+  </main>
+  <footer class="site">
+    <div class="wrap">
+      <p>Slotwise is a fictional practice project. All service data is synthetic and contains no real client or personal records.</p>
+      <div class="footer-links">
+        <a href="services.html">All services</a>
+        <a href="tests.html">Validation tests</a>
+      </div>
+    </div>
+  </footer>
+</body>
+</html>

@@ -1,0 +1,62 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Validation tests | Slotwise</title>
+  <meta name="description" content="In-browser validation cases for normal, missing/empty, and constraint-violation inputs.">
+  <link rel="stylesheet" href="css/style.css">
+  <script src="js/data.js" defer></script>
+  <script src="js/app.js" defer></script>
+  <script src="js/tests.js" defer></script>
+</head>
+<body data-page="tests">
+  <a class="skip" href="#main">Skip to main content</a>
+  <header class="site">
+    <div class="wrap">
+      <a class="brand" href="index.html">Slotwise</a>
+      <nav aria-label="Main">
+        <a href="index.html">Home</a>
+        <a href="services.html">Services</a>
+        <a href="tests.html" aria-current="page">Validation</a>
+      </nav>
+    </div>
+  </header>
+  <main id="main">
+    <div class="wrap section">
+      <h1>Validation tests</h1>
+      <p>These cases execute live in your browser using <code>window.Slotwise</code> against the supplied synthetic dataset and clearly labeled synthetic edge-case inputs.</p>
+      <p id="summary" role="status"></p>
+      <div class="test-actions">
+        <button type="button" class="btn btn-primary" id="rerun-tests">Re-run tests</button>
+        <button type="button" class="btn" id="download-csv">Download validation CSV</button>
+      </div>
+      <div class="table-wrap" tabindex="0" role="region" aria-label="Validation test results table">
+        <table>
+          <thead>
+            <tr>
+              <th scope="col">ID</th>
+              <th scope="col">Case</th>
+              <th scope="col">Expected</th>
+              <th scope="col">Observed</th>
+              <th scope="col">Result</th>
+              <th scope="col">Evidence</th>
+            </tr>
+          </thead>
+          <tbody id="results"></tbody>
+        </table>
+      </div>
+      <div id="sandbox-dom" class="sr" aria-hidden="true"></div>
+    </div>
+  </main>
+  <footer class="site">
+    <div class="wrap">
+      <p>Slotwise is a fictional practice project. All service data is synthetic and contains no real client or personal records.</p>
+      <div class="footer-links">
+        <a href="index.html">Home</a>
+        <a href="services.html">All services</a>
+      </div>
+    </div>
+  </footer>
+</body>
+</html>

@@ -1,0 +1,12 @@
+Slotwise Task 1 Validation Run — 2026-12-15T12:52:39.289Z
+Source dataset: data/practice-data.csv (24 data rows)
+
+[PASS] T01 Normal input -> 24 valid, 0 rejected, slots [09:00, 11:00, 15:30]
+[PASS] T02 Missing or empty input -> empty(good=0, bad=0); missing(good=0, bad=2)
+       Errors: row 2: name is empty; price is empty | row 3: service_id is empty; duration_min is empty; available_slot is empty
+[PASS] T03 Constraint violation -> 1 valid, 5 rejected
+       Errors: BAD-01: service_id must match SERVICE-0001 | SERVICE-9002: duration_min must be a whole number between 1 and 480 | SERVICE-9003: price must be a positive number > 0 | SERVICE-9004: available_slot must be 24-hour HH:MM | SERVICE-0001: duplicate service_id (SERVICE-0001)
+[PASS] T04 Malformed input resilience -> non-array bad=1; malformed rows bad=3
+[PASS] T05 Unit formatting -> dur(84)="1 h 24 min (84 min)", dur(60)="1 h (60 min)", dur(25)="25 min", money(306)="₹306"
+
+Summary: 5/5 tests PASSED.
